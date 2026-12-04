@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação de Mercado · BH</title>
+<meta name="description" content="Avaliação de mercado de apartamentos em Belo Horizonte, com escrituras da Prefeitura e anúncios ativos.">
+<style>
+@page{size:A4;margin:14mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.45 'Helvetica Neue',Arial,sans-serif;color:#1d2230;background:#e9ecf2;margin:0}
+.folha{max-width:210mm;margin:18px auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+h1{font-size:20pt;margin:0;color:#0f2a4a}
+h2{font-size:12.5pt;color:#0f2a4a;border-bottom:2px solid #c9a24a;padding-bottom:3px;margin:18px 0 6px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #0f2a4a;padding-bottom:10px}
+.sub{color:#555;margin-top:3px}
+.brand{text-align:right;font-size:9pt;color:#555;min-width:150px}
+.box{display:flex;gap:10px;margin:12px 0}
+.k{flex:1;border-radius:8px;padding:12px;background:#f3f5f9;text-align:center}
+.k.m{background:#0f2a4a;color:#fff}
+.k .l{font-size:8.5pt;text-transform:uppercase;letter-spacing:.5px;opacity:.8}
+.k .v{font-size:16pt;font-weight:700;margin:3px 0}
+.k .s{font-size:8.5pt;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:6px 0}
+th{background:#0f2a4a;color:#fff;text-align:left;padding:5px 6px;font-weight:600}
+td{padding:3px 6px;border-bottom:1px solid #e3e6ec}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;background:#fbf3df}
+tr.off td{color:#aaa}
+table.cmp{font-size:8.6pt} table.cmp td{padding:2px 6px}
+.ficha td:first-child{color:#555;width:38%}
+.nota{font-size:8.5pt;color:#666}
+ul{margin:4px 0 0 18px;padding:0} li{margin:3px 0}
+[contenteditable]{outline:none} [contenteditable]:empty:before{content:attr(data-ph);color:#aab}
+.erro{background:#fdecec;border:1px solid #e3a3a3;border-radius:8px;padding:12px;margin:10px 0}
+/* formulario */
+form{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 12px;margin-top:12px}
+label{display:flex;flex-direction:column;font-size:9pt;color:#445;font-weight:600;gap:3px}
+label.c2{grid-column:span 2} label.c3{grid-column:span 3} label.c4{grid-column:span 4} label.c6{grid-column:span 6}
+input,select,textarea{font:inherit;font-weight:400;padding:8px 9px;border:1px solid #c8cfdb;border-radius:6px;background:#fff;color:#1d2230}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9a24a;border-color:#c9a24a}
+textarea{min-height:64px;resize:vertical}
+.chk{grid-column:span 6;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:10pt}
+.chk span.t{font-size:9pt;color:#445;font-weight:600}
+.chk label{flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:10pt;color:#1d2230}
+.sep{grid-column:span 6;font-size:9pt;color:#0f2a4a;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:6px;border-top:1px solid #e3e6ec;padding-top:10px}
+.sep i{font-style:normal;font-weight:400;text-transform:none;color:#778;letter-spacing:0}
+.acoes{grid-column:span 6;display:flex;gap:10px;align-items:center;margin-top:4px}
+button{border:0;border-radius:7px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:#0f2a4a;color:#fff}
+button.ouro{background:#c9a24a;color:#0f2a4a}
+button:disabled{opacity:.6;cursor:wait}
+#status{font-size:9.5pt;color:#556}
+.barra{display:none;gap:10px;justify-content:flex-end;margin-bottom:8px}
+@media print{body{background:#fff}.folha{box-shadow:none;margin:0;padding:0;max-width:none}#pedido,.barra{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}[contenteditable]:empty:before{content:""}}
+@media (max-width:640px){.folha{padding:14px;margin:0}.box{flex-direction:column}.top{flex-direction:column;align-items:flex-start}.brand{text-align:left}
+  form{grid-template-columns:repeat(2,1fr)} label.c2,label.c3,label.c4,label.c6,.chk,.sep,.acoes{grid-column:span 2} table{font-size:8.3pt}}
+</style>
+</head>
+<body>
+<div class="folha">
+<section id="pedido">
+  <div class="top"><div><h1>Avaliação de Mercado</h1>
+  <div class="sub">Apartamentos em Belo Horizonte · escrituras da Prefeitura (ITBI) + anúncios ativos</div></div></div>
+  <form id="f" autocomplete="off">
+    <label class="c4">Rua / avenida *<input name="rua" required maxlength="120" placeholder="Ex.: Rua Grão Pará"></label>
+    <label class="c2">Número do prédio *<input name="numero" required maxlength="10" inputmode="numeric" placeholder="898"></label>
+    <label class="c2">Apartamento<input name="apto" maxlength="20" placeholder="301"></label>
+    <label class="c4">Bairro<input name="bairro" maxlength="60" placeholder="Ajuda quando a rua tem nome repetido"></label>
+
+    <div class="sep">Sobre o imóvel <i>(opcional, mas melhora a avaliação)</i></div>
+    <label class="c2">Área privativa (m²)<input name="area" inputmode="decimal" maxlength="10" placeholder="110"></label>
+    <label class="c2">Quartos<input name="quartos" inputmode="numeric" maxlength="3" placeholder="3"></label>
+    <label class="c2">Vagas<input name="vagas" inputmode="numeric" maxlength="3" placeholder="2"></label>
+    <div class="chk"><span class="t">O prédio tem:</span>
+      <label><input type="checkbox" name="elevador"> Elevador</label>
+      <label><input type="checkbox" name="portaria"> Portaria</label>
+      <label><input type="checkbox" name="lazer"> Lazer</label></div>
+    <label class="c2">Estado de conservação<select name="estado">
+      <option value="">Não informar</option><option value="reformado">Reformado</option>
+      <option value="original">Original conservado</option><option value="reformar">Precisa de reforma</option></select></label>
+    <label class="c2">Condomínio (R$/mês)<input name="condominio" inputmode="decimal" maxlength="12" placeholder="650"></label>
+    <label class="c2">IPTU (R$/ano)<input name="iptu" inputmode="decimal" maxlength="12" placeholder="2.400"></label>
+    <label class="c6">Observações<textarea name="obs" maxlength="600" placeholder="Algo que pese no valor: vista, posição, vaga presa, área externa..."></textarea></label>
+    <div class="acoes"><button id="go" type="submit">Gerar avaliação</button><span id="status"></span></div>
+  </form>
+  <p class="nota" style="margin-top:14px">A avaliação usa só o endereço e as características do imóvel. Não pedimos nem guardamos dados de quem solicita.</p>
+</section>
+<div class="barra" id="barra"><button class="ouro" onclick="window.print()">Imprimir / salvar PDF</button><button onclick="nova()">Nova avaliação</button></div>
+<section id="res"></section>
+</div>
+<script>
+// a pagina pode morar no GitHub Pages: o calculo e' sempre no servidor
+const API = location.hostname.endsWith("github.io") ? "https://167-233-150-213.sslip.io/avaliacao/api" : "/avaliacao/api";
+const f = document.getElementById('f'), st = document.getElementById('status'), go = document.getElementById('go');
+let itensTocados = false;
+f.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', () => itensTocados = true));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  ['elevador','portaria','lazer'].forEach(k => d[k] = !!d[k]);
+  // checkbox em branco so conta como "nao tem" se a pessoa mexeu nos itens ou preencheu o resto
+  d.informou_itens = itensTocados || !!(d.area || d.quartos || d.estado);
+  go.disabled = true; st.textContent = 'Buscando escrituras e anúncios… (até 30 s)';
+  try {
+    const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d)});
+    const j = await r.json();
+    if (j.html) {
+      document.getElementById('res').innerHTML = j.html;
+      if (j.ok) { document.getElementById('pedido').style.display = 'none'; document.getElementById('barra').style.display = 'flex'; window.scrollTo(0,0); st.textContent=''; }
+      else st.textContent = '';
+    } else st.textContent = j.erro || 'Não foi possível avaliar.';
+  } catch (err) { st.textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  go.disabled = false;
+});
+function nova(){ document.getElementById('res').innerHTML=''; document.getElementById('pedido').style.display=''; document.getElementById('barra').style.display='none'; }
+</script>
+</body>
+</html>
