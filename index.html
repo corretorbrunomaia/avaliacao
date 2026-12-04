@@ -21,6 +21,8 @@ h2{font-size:12.5pt;color:#0f2a4a;border-bottom:2px solid #c9a24a;padding-bottom
 .k .l{font-size:8.5pt;text-transform:uppercase;letter-spacing:.5px;opacity:.8}
 .k .v{font-size:16pt;font-weight:700;margin:3px 0}
 .k .s{font-size:8.5pt;opacity:.85}
+.k.aj{background:#fbf3df;border:1.5px dashed #c9a24a;cursor:text}
+.k.aj .v:empty:before,.k.aj .s:empty:before{font-size:10pt;font-weight:400}
 table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:6px 0}
 th{background:#0f2a4a;color:#fff;text-align:left;padding:5px 6px;font-weight:600}
 td{padding:3px 6px;border-bottom:1px solid #e3e6ec}
@@ -51,7 +53,7 @@ button.ouro{background:#c9a24a;color:#0f2a4a}
 button:disabled{opacity:.6;cursor:wait}
 #status{font-size:9.5pt;color:#556}
 .barra{display:none;gap:10px;justify-content:flex-end;margin-bottom:8px}
-@media print{body{background:#fff}.folha{box-shadow:none;margin:0;padding:0;max-width:none}#pedido,.barra{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}[contenteditable]:empty:before{content:""}}
+@media print{body{background:#fff}.folha{box-shadow:none;margin:0;padding:0;max-width:none}#pedido,.barra{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}[contenteditable]:empty:before{content:""}.k.aj{border-style:solid}.k.aj:has(.v:empty){display:none}}
 @media (max-width:640px){.folha{padding:14px;margin:0}.box{flex-direction:column}.top{flex-direction:column;align-items:flex-start}.brand{text-align:left}
   form{grid-template-columns:repeat(2,1fr)} label.c2,label.c3,label.c4,label.c6,.chk,.sep,.acoes{grid-column:span 2} table{font-size:8.3pt}}
 </style>
@@ -85,9 +87,7 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="original">Original conservado</option><option value="reformar">Precisa de reforma</option></select></label>
     <label class="c2">Condomínio (R$/mês)<input name="condominio" inputmode="decimal" maxlength="12" placeholder="650"></label>
     <label class="c2">IPTU (R$/ano)<input name="iptu" inputmode="decimal" maxlength="12" placeholder="2.400"></label>
-    <div class="sep">Para o corretor <i>(opcional: aparece no relatório comparada com o estudo)</i></div>
-    <label class="c2">Sua avaliação (R$)<input name="avaliacao_corretor" inputmode="decimal" maxlength="20" placeholder="850.000"></label>
-    <label class="c4">Observações<textarea name="obs" maxlength="600" placeholder="Algo que pese no valor: vista, posição, vaga presa, área externa..."></textarea></label>
+    <label class="c6">Observações<textarea name="obs" maxlength="600" placeholder="Algo que pese no valor: vista, posição, vaga presa, área externa..."></textarea></label>
     <div class="acoes"><button id="go" type="submit">Gerar avaliação</button><span id="status"></span></div>
   </form>
   <p class="nota" style="margin-top:14px">A avaliação usa só o endereço e as características do imóvel. Não pedimos nem guardamos dados de quem solicita.</p>
@@ -122,6 +122,17 @@ f.addEventListener('submit', async e => {
     } else st.textContent = j.erro || 'Não foi possível avaliar.';
   } catch (err) { st.textContent = 'Sem conexão com o servidor. Tente de novo.'; }
   go.disabled = false;
+});
+// valor do corretor: "850000" / "850 mil" / "1,2 mi" vira "R$ 850 mil" ao sair do campo
+document.getElementById('res').addEventListener('focusout', e => {
+  if (!e.target.matches('.k.aj .v')) return;
+  let t = e.target.textContent.trim().toLowerCase().replace(/r\$|\s/g, ''), m = 1;
+  if (/(mi|milh[aã]o|milh[oõ]es)$/.test(t)) { m = 1e6; t = t.replace(/[a-zãõ]+$/, ''); }
+  else if (/(mil|k)$/.test(t)) { m = 1e3; t = t.replace(/[a-z]+$/, ''); }
+  t = (m > 1 || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) ? t.replace(/\./g, '').replace(',', '.') : t.replace(',', '.');
+  const v = parseFloat(t) * m;
+  if (!v || v < 50000) return;
+  e.target.textContent = v >= 1e6 ? 'R$ ' + (v/1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' mi' : 'R$ ' + Math.round(v/1e3) + ' mil';
 });
 function nova(){ document.getElementById('res').innerHTML=''; document.getElementById('pedido').style.display=''; document.getElementById('barra').style.display='none'; }
 </script>
