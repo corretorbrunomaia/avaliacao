@@ -75,6 +75,10 @@ button:disabled{opacity:.6;cursor:wait}
       <label><input type="checkbox" name="elevador"> Elevador</label>
       <label><input type="checkbox" name="portaria"> Portaria</label>
       <label><input type="checkbox" name="lazer"> Lazer</label></div>
+    <div class="chk"><span class="t">O apartamento é:</span>
+      <label><input type="checkbox" name="garden"> Garden / área privativa</label>
+      <label><input type="checkbox" name="cobertura"> Cobertura</label></div>
+    <label class="c2">Área descoberta (m²)<input name="area_descoberta" inputmode="decimal" maxlength="10" placeholder="31"></label>
     <label class="c2">Estado de conservação<select name="estado">
       <option value="">Não informar</option><option value="reformado">Reformado</option>
       <option value="original">Original conservado</option><option value="reformar">Precisa de reforma</option></select></label>
@@ -93,11 +97,11 @@ button:disabled{opacity:.6;cursor:wait}
 const API = location.hostname.endsWith("github.io") ? "https://167-233-150-213.sslip.io/avaliacao/api" : "/avaliacao/api";
 const f = document.getElementById('f'), st = document.getElementById('status'), go = document.getElementById('go');
 let itensTocados = false;
-f.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', () => itensTocados = true));
+['elevador','portaria','lazer'].map(n => f.elements[n]).forEach(c => c.addEventListener('change', () => itensTocados = true));
 f.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f));
-  ['elevador','portaria','lazer'].forEach(k => d[k] = !!d[k]);
+  ['elevador','portaria','lazer','garden','cobertura'].forEach(k => d[k] = !!d[k]);
   // checkbox em branco so conta como "nao tem" se a pessoa mexeu nos itens ou preencheu o resto
   d.informou_itens = itensTocados || !!(d.area || d.quartos || d.estado);
   go.disabled = true; st.textContent = 'Buscando escrituras e anúncios… (até 30 s)';
