@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financiamento x Consórcio · Bruno Maia Negócios Imobiliários</title>
+<meta name="description" content="Compare financiamento e consórcio para o mesmo imóvel, com aluguel, correção e inflação na conta.">
+<meta property="og:title" content="Financiamento x Consórcio: qual sai melhor?">
+<meta property="og:description" content="Mesmo imóvel, os dois caminhos lado a lado, em dinheiro de hoje.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Financiamento x Consórcio</h1><div class="sub">Mesmo imóvel, dois caminhos. Quanto custa cada um e quando você mora.</div></div>
+  <div class="marca"><b>Bruno Maia</b>Negócios Imobiliários · Belo Horizonte</div>
+</div></header>
+<nav><a href="../" class="aval">Avaliação de imóvel</a><a href="./" id="navFin">Financiamento</a><a href="#" class="on">Financiamento x Consórcio</a></nav>
+<main><div class="card"><div class="grid">
+
+<section id="entradas">
+  <div class="campo"><div class="top"><label>Valor do imóvel hoje (R$)</label><input type="text" id="valor_t" inputmode="numeric"></div>
+    <input type="range" id="valor" min="100000" max="5000000" step="5000"></div>
+  <div class="campo"><div class="top"><label>Dinheiro que você tem hoje (R$)</label><input type="text" id="entrada_t" inputmode="numeric"></div>
+    <input type="range" id="entrada" min="0" max="3000000" step="5000">
+    <div class="dica">No financiamento vira a entrada. No consórcio vira o lance.</div></div>
+  <div class="campo"><div class="top"><label>Aluguel que você paga hoje (R$/mês)</label><input type="text" id="aluguel_t" inputmode="numeric"></div>
+    <input type="range" id="aluguel" min="0" max="20000" step="100">
+    <div class="dica">No consórcio você continua pagando aluguel até ser contemplado. Coloque 0 se mora de graça.</div></div>
+
+  <h3>Financiamento</h3>
+  <div class="campo"><div class="top"><label>Taxa de juros (% ao ano)</label><input type="text" id="taxa_t" inputmode="decimal"></div>
+    <input type="range" id="taxa" min="6" max="16" step="0.05"></div>
+  <div class="campo"><div class="top"><label>Prazo (anos)</label><input type="text" id="prazoF_t" inputmode="numeric"></div>
+    <input type="range" id="prazoF" min="5" max="35" step="1"></div>
+
+  <h3>Consórcio</h3>
+  <div class="campo"><div class="top"><label>Prazo do grupo (meses)</label><input type="text" id="prazoC_t" inputmode="numeric"></div>
+    <input type="range" id="prazoC" min="60" max="240" step="10"></div>
+  <div class="campo"><div class="top"><label>Taxa de administração total (%)</label><input type="text" id="adm_t" inputmode="decimal"></div>
+    <input type="range" id="adm" min="8" max="30" step="0.5"><div class="dica">É a taxa do grupo inteiro, não por ano. Comum: 15% a 22%.</div></div>
+  <div class="campo"><div class="top"><label>Contemplado no mês</label><input type="text" id="contem_t" inputmode="numeric"></div>
+    <input type="range" id="contem" min="1" max="240" step="1"><div class="dica">Ninguém garante o mês: depende de sorteio ou de lance.</div></div>
+
+  <details><summary style="cursor:pointer;font-size:13px;color:#445;font-weight:700">Premissas (avançado)</summary>
+    <div class="campo" style="margin-top:10px"><div class="top"><label>Lance (R$)</label><input type="text" id="lance_t" inputmode="numeric"></div>
+      <input type="range" id="lance" min="0" max="3000000" step="5000"><div class="dica">Pago na contemplação. Abate o saldo e reduz a parcela.</div></div>
+    <div class="campo"><div class="top"><label>Lance embutido (% da carta)</label><input type="text" id="emb_t" inputmode="decimal"></div>
+      <input type="range" id="emb" min="0" max="30" step="1"><div class="dica">Sai da própria carta: abate o saldo e a parcela, mas o crédito na mão diminui. A taxa de administração continua cobrada sobre a carta cheia.</div></div>
+    <div class="campo"><div class="top"><label>Fundo de reserva (%)</label><input type="text" id="fr_t" inputmode="decimal"></div>
+      <input type="range" id="fr" min="0" max="5" step="0.5"></div>
+    <div class="campo"><div class="top"><label>Correção da carta e da parcela, INCC (% ao ano)</label><input type="text" id="incc_t" inputmode="decimal"></div>
+      <input type="range" id="incc" min="0" max="12" step="0.1"></div>
+    <div class="campo"><div class="top"><label>Valorização do imóvel (% ao ano)</label><input type="text" id="valoriz_t" inputmode="decimal"></div>
+      <input type="range" id="valoriz" min="0" max="15" step="0.1"><div class="dica">Apartamentos de BH, mesmo prédio (ITBI): +6,8% em 2024 e +10,3% em 2025.</div></div>
+    <div class="campo"><div class="top"><label>Inflação, pra trazer a valor de hoje (% ao ano)</label><input type="text" id="infl_t" inputmode="decimal"></div>
+      <input type="range" id="infl" min="0" max="12" step="0.1"></div>
+  </details>
+</section>
+
+<section>
+  <div class="veredito" id="veredito"></div>
+  <div class="duo">
+    <div class="lado" id="ladoF"><h4>🏦 Financiamento (SAC)</h4><div id="resF"></div></div>
+    <div class="lado" id="ladoC"><h4>🤝 Consórcio</h4><div id="resC"></div></div>
+  </div>
+  <div id="aviso"></div>
+  <h3>Quanto saiu do bolso, acumulado (em dinheiro de hoje)</h3>
+  <svg id="graf" viewBox="0 0 640 240" width="100%" role="img" aria-label="Desembolso acumulado"></svg>
+  <div class="leg"><span><i style="background:#0f2a4a"></i>Financiamento</span><span><i style="background:#c9a24a"></i>Consórcio (com aluguel)</span><span><i style="background:#2e8b57"></i>Contemplação</span></div>
+  <div class="acoes"><button class="ouro" id="copiar">🔗 Copiar link desta comparação</button><button onclick="window.print()">🖨️ Imprimir / PDF</button></div>
+  <p class="nota">Simulação ilustrativa, sem valor de proposta.<br>
+  <b>Dinheiro de hoje:</b> cada pagamento futuro é descontado pela inflação informada, pra comparar valores de épocas diferentes.<br>
+  <b>Financiamento:</b> sistema SAC, sem seguros (MIP/DFI), taxa de administração ou TR.<br>
+  <b>Consórcio:</b> a parcela é (carta + taxa de administração + fundo de reserva) ÷ prazo, corrigida pelo INCC a cada 12 meses. O lance é pago na contemplação. Se o imóvel custar mais que o crédito na mão, a diferença sai do bolso. O lance embutido sai da carta: reduz o saldo e o crédito, e a taxa de administração segue sobre a carta cheia. Não entram o seguro do grupo nem a devolução do fundo de reserva.<br>
+  Fale com o Bruno pra uma simulação com a administradora e o banco.</p>
+</section>
+</div></div></main>
+<script>
+if (!location.hostname.endsWith('github.io')) document.querySelectorAll('a.aval').forEach(a => a.href = '/avaliacao/');
+const $ = id => document.getElementById(id);
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const curto = v => Math.abs(v) >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' mi' : 'R$ ' + Math.round(v/1e3).toLocaleString('pt-BR') + ' mil';
+const PADRAO = {valor:600000, entrada:120000, aluguel:2400, taxa:11.5, prazoF:35, prazoC:200, adm:18, contem:24, lance:120000, emb:0, fr:2, incc:5.5, valoriz:6, infl:4.5};
+const S = Object.assign({}, PADRAO);
+new URLSearchParams(location.search).forEach((v,k) => { if (k in S) { const n = parseFloat(v.replace(',','.')); if (isFinite(n)) S[k] = n; } });
+const PCT = ['taxa','adm','emb','fr','incc','valoriz','infl'], MESES = ['prazoC','contem'], ANOS = ['prazoF'];
+const fmtCampo = k => PCT.includes(k) ? S[k].toLocaleString('pt-BR',{maximumFractionDigits:2}) + '%' : MESES.includes(k) ? (k === 'prazoC' ? `${S[k]} meses` : `${S[k]}º mês`) : ANOS.includes(k) ? S[k] + ' anos' : brl(S[k]);
+function lerTexto(t){
+  t = t.toLowerCase().replace(/r\$|%|anos?|meses|m[eê]s|º|\s/g,''); let m = 1;
+  if (/mi$/.test(t)) { m = 1e6; t = t.replace(/mi$/,''); } else if (/(mil|k)$/.test(t)) { m = 1e3; t = t.replace(/(mil|k)$/,''); }
+  t = (m > 1 || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) ? t.replace(/\./g,'').replace(',','.') : t.replace(',','.');
+  const v = parseFloat(t) * m; return isFinite(v) ? v : null;
+}
+let lanceTocado = new URLSearchParams(location.search).has('lance');
+Object.keys(PADRAO).forEach(k => {
+  const r = $(k), t = $(k + '_t');
+  r.addEventListener('input', () => { S[k] = parseFloat(r.value); if (k === 'lance') lanceTocado = true; calc(); });
+  t.addEventListener('change', () => { const v = lerTexto(t.value); if (v != null) { S[k] = v; if (k === 'lance') lanceTocado = true; } calc(); });
+  t.addEventListener('focus', () => t.select());
+});
+const mensal = a => Math.pow(1 + a/100, 1/12) - 1;
+
+function calc(){
+  S.entrada = Math.min(S.entrada, S.valor);
+  S.contem = Math.min(Math.max(1, Math.round(S.contem)), S.prazoC);
+  if (!lanceTocado) S.lance = S.entrada;
+  S.lance = Math.min(S.lance, S.entrada);
+  const V = S.valor, inf = mensal(S.infl), def = t => Math.pow(1 + inf, -t);
+  const H = Math.max(S.prazoF*12, S.prazoC);
+
+  // ---- financiamento: entrada no mes 0, SAC, financia ate 80%
+  const E = Math.max(S.entrada, V*0.2), P = V - E, n = S.prazoF*12, i = mensal(S.taxa);
+  const fF = new Array(H + 1).fill(0); fF[0] = E;
+  let s = P, p1F = 0;
+  for (let t = 1; t <= n; t++) { const pg = P/n + s*i; if (t === 1) p1F = pg; fF[t] = pg; s -= P/n; }
+  const faltaEntrada = E - S.entrada;
+
+  // ---- consorcio: carta = valor de hoje; parcela = saldo% / meses restantes, corrigida pelo INCC a cada 12 meses
+  const m = S.prazoC, k = S.contem, C0 = V;
+  const fat = t => Math.pow(1 + S.incc/100, Math.floor((t - 1)/12));
+  const fC = new Array(H + 1).fill(0), aluguelM = new Array(H + 1).fill(0);
+  let R = 1 + S.adm/100 + S.fr/100, p1C = 0, pPos = 0, gap = 0, cartaK = 0, precoK = 0, lancePct = 0, embPct = 0, credLiq = 0;
+  for (let t = 1; t <= m; t++) {
+    const pct = R / (m - t + 1), pg = pct * C0 * fat(t);
+    R -= pct; fC[t] += pg;
+    if (t === 1) p1C = pg;
+    if (t === k + 1) pPos = pg;
+    if (t <= k) { aluguelM[t] = S.aluguel * Math.pow(1 + S.infl/100, Math.floor((t - 1)/12)); fC[t] += aluguelM[t]; }
+    if (t === k) {
+      cartaK = C0 * fat(t); precoK = V * Math.pow(1 + S.valoriz/100, k/12);
+      lancePct = Math.min(R, S.lance / cartaK);
+      const lanceReal = lancePct * cartaK; R -= lancePct; fC[t] += lanceReal;
+      // embutido: sai da carta (nao do bolso) -> abate o saldo, mas o credito liquido encolhe
+      embPct = Math.min(R, S.emb/100); R -= embPct;
+      credLiq = cartaK * (1 - embPct);
+      gap = Math.max(0, precoK - credLiq); fC[t] += gap;
+    }
+  }
+  if (k === m) pPos = 0;
+
+  const pv = f => f.reduce((a, v, t) => a + v*def(t), 0), nom = f => f.reduce((a, v) => a + v, 0);
+  const pvF = pv(fF), pvC = pv(fC), nomF = nom(fF), nomC = nom(fC), pvAlug = pv(aluguelM);
+  const jurosF = nomF - V;
+  const dif = pvF - pvC;
+
+  Object.keys(PADRAO).forEach(x => { $(x).value = S[x]; if (document.activeElement !== $(x + '_t')) $(x + '_t').value = fmtCampo(x); });
+  $('contem').max = S.prazoC; $('lance').max = Math.max(S.entrada, 5000); $('entrada').max = Math.max(S.valor, 100000);
+
+  const anos = t => t < 12 ? (t === 1 ? "1 mês" : `${t} meses`) : `${(t/12).toLocaleString('pt-BR',{maximumFractionDigits:1})} anos`;
+  const lin = (a, b) => `<div class="r"><span>${a}</span><b>${b}</b></div>`;
+  $('resF').innerHTML = lin('Você mora', 'hoje') + lin('Entrada', brl(E)) + lin('1ª parcela', brl(p1F))
+    + lin('Parcelas', `${n} (cai até ${brl(fF[n])})`) + lin('Aluguel até mudar', 'R$ 0')
+    + lin('Total pago (nominal)', curto(nomF)) + lin('<b>Total em dinheiro de hoje</b>', curto(pvF));
+  $('resC').innerHTML = lin('Você mora', `mês ${k} (${anos(k)})`) + lin('Lance do bolso', brl(S.lance))
+    + (embPct ? lin('Lance embutido', `${S.emb}% (${brl(embPct*cartaK)})`) + lin('Crédito na mão', brl(credLiq))
+       + lin('Taxa de adm efetiva', `${(S.adm/(1 - embPct)).toLocaleString('pt-BR',{maximumFractionDigits:1})}% (era ${S.adm}%)`) : '') + lin('1ª parcela', brl(p1C))
+    + (pPos ? lin('Parcela depois do lance', brl(pPos)) : '')
+    + lin('Aluguel até mudar', curto(nom(aluguelM)))
+    + lin('Falta pra comprar (sai do bolso)', gap ? brl(gap) : 'R$ 0')
+    + lin('Total pago (nominal)', curto(nomC)) + lin('<b>Total em dinheiro de hoje</b>', curto(pvC));
+  $('ladoF').classList.toggle('win', dif < 0); $('ladoC').classList.toggle('win', dif >= 0);
+  $('veredito').innerHTML = Math.abs(dif) < V*0.01
+    ? `Empate técnico: a diferença é de só <b>${curto(Math.abs(dif))}</b> em dinheiro de hoje. Aí pesa morar já ou esperar ${anos(k)}.`
+    : dif > 0
+      ? `Com estas premissas, o <b>consórcio</b> sai <b>${curto(dif)}</b> mais barato em dinheiro de hoje. Em troca, você espera ${anos(k)} pra mudar e paga aluguel nesse meio tempo (${curto(pvAlug)} em dinheiro de hoje, já incluído na conta).`
+      : `Com estas premissas, o <b>financiamento</b> sai <b>${curto(-dif)}</b> mais barato em dinheiro de hoje, e você já mora no imóvel desde o 1º mês.`;
+
+  const av = [];
+  if (faltaEntrada > 0) av.push(['av', `O banco financia até 80%: a entrada mínima é ${brl(V*0.2)}. Faltam ${brl(faltaEntrada)}, que entraram na conta do financiamento.`]);
+  if (gap > 0) av.push(['av', `No mês ${k} o imóvel vale ${brl(precoK)} e o crédito na mão é ${brl(credLiq)}${embPct ? ` (carta de ${brl(cartaK)} menos o lance embutido)` : ''}. A diferença de ${brl(gap)} sai do bolso.`]);
+  const precisa = S.lance + gap - S.entrada;
+  if (gap > 0 && precisa > 1) av.push(['no', `Atenção: no mês ${k} a pessoa precisa de ${brl(precisa)} além do dinheiro que tem hoje (lance + diferença do imóvel).`]);
+  if (S.lance > 0 && lancePct * cartaK < S.lance - 1) av.push(['av', 'O lance foi limitado ao saldo que faltava pagar.']);
+  $('aviso').innerHTML = av.map(([c,t]) => `<div class="alerta ${c}">${t}</div>`).join('');
+
+  grafico(fF, fC, H, k, def);
+  const q = new URLSearchParams(); Object.keys(PADRAO).forEach(x => q.set(x, S[x]));
+  history.replaceState(null, '', '?' + q);
+  $('navFin').href = `./?valor=${S.valor}&entrada=${S.entrada}&taxa=${S.taxa}&prazo=${S.prazoF}`;
+}
+
+function grafico(fF, fC, H, k, def){
+  const W = 640, Hh = 240, L = 58, R = 12, T = 10, B = 26, w = W-L-R, h = Hh-T-B;
+  const acum = f => { let a = 0; return f.map((v,t) => a += v*def(t)); };
+  const aF = acum(fF), aC = acum(fC), mx = Math.max(aF[H], aC[H]) * 1.05 || 1;
+  const x = t => L + w*t/H, y = v => T + h - h*v/mx;
+  let s = '';
+  for (let g = 0; g <= 4; g++) { const yy = T + h*g/4;
+    s += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e6e9ef"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${curto(mx*(1-g/4)).replace('R$ ','')}</text>`; }
+  const passo = H > 240 ? 60 : 24;
+  for (let t = 0; t <= H; t += passo) s += `<text x="${x(t)}" y="${Hh-8}" text-anchor="middle">${t/12}a</text>`;
+  const pts = a => a.map((v,t) => t%2 === 0 || t === H ? `${x(t).toFixed(1)},${y(v).toFixed(1)}` : '').filter(Boolean).join(' ');
+  s += `<line x1="${x(k)}" x2="${x(k)}" y1="${T}" y2="${T+h}" stroke="#2e8b57" stroke-dasharray="4 3"/>`;
+  s += `<polyline points="${pts(aF)}" fill="none" stroke="#0f2a4a" stroke-width="2.5"/>`;
+  s += `<polyline points="${pts(aC)}" fill="none" stroke="#c9a24a" stroke-width="2.5"/>`;
+  $('graf').innerHTML = s;
+}
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copiar').textContent = '✅ Link copiado!'; }
+  catch { prompt('Copie o link:', location.href); }
+  setTimeout(() => $('copiar').textContent = '🔗 Copiar link desta comparação', 2000);
+};
+calc();
+</script>
+</body>
+</html>

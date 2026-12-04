@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Financiamento · Bruno Maia Negócios Imobiliários</title>
+<meta name="description" content="Descubra quanto você consegue financiar com a sua renda e a sua idade, e quanto fica a parcela.">
+<meta property="og:title" content="Simulador de Financiamento Imobiliário">
+<meta property="og:description" content="Renda, idade e taxa: veja na hora quanto você consegue financiar e quanto fica a parcela.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Simulador de Financiamento</h1><div class="sub">Quanto você consegue financiar e quanto fica a parcela, na hora.</div></div>
+  <div class="marca"><b>Bruno Maia</b>Negócios Imobiliários · Belo Horizonte</div>
+</div></header>
+<nav><a href="../" class="aval">Avaliação de imóvel</a><a href="./" class="on">Financiamento</a><a href="consorcio.html">Financiamento x Consórcio</a></nav>
+<main><div class="card"><div class="grid">
+
+<section id="entradas">
+  <div class="campo"><div class="top"><label for="renda">Renda bruta da família (R$/mês)</label><input type="text" id="renda_t" inputmode="numeric"></div>
+    <input type="range" id="renda" min="2000" max="80000" step="500"><div class="dica">Pode somar a renda de até 2 pessoas.</div></div>
+  <div class="campo"><div class="top"><label for="idade">Idade de quem é mais velho</label><input type="text" id="idade_t" inputmode="numeric"></div>
+    <input type="range" id="idade" min="18" max="79" step="1"><div class="dica">Idade + prazo não pode passar de 80 anos e 6 meses.</div></div>
+  <div class="campo"><div class="top"><label for="taxa">Taxa de juros (% ao ano)</label><input type="text" id="taxa_t" inputmode="decimal"></div>
+    <input type="range" id="taxa" min="6" max="16" step="0.05"><div class="dica">Taxa efetiva. Caixa SBPE a partir de ~11% (dez/2026), depende do relacionamento.</div></div>
+  <div class="campo"><div class="top"><label for="valor">Valor do imóvel (R$)</label><input type="text" id="valor_t" inputmode="numeric"></div>
+    <input type="range" id="valor" min="100000" max="5000000" step="5000"></div>
+  <div class="campo"><div class="top"><label for="entrada">Entrada + FGTS (R$)</label><input type="text" id="entrada_t" inputmode="numeric"></div>
+    <input type="range" id="entrada" min="0" max="3000000" step="5000"></div>
+  <div class="campo"><div class="top"><label for="prazo">Prazo</label><input type="text" id="prazo_t" inputmode="numeric"></div>
+    <input type="range" id="prazo" min="1" max="35" step="any"><div class="dica" id="prazoDica"></div></div>
+  <div class="campo"><label>Sistema de amortização</label>
+    <div class="seg" id="sis"><button data-v="SAC">SAC (parcela cai)</button><button data-v="PRICE">Price (parcela fixa)</button></div></div>
+  <details><summary style="cursor:pointer;font-size:13px;color:#445;font-weight:700">Regras do banco (avançado)</summary>
+    <div class="campo" style="margin-top:10px"><div class="top"><label>Renda comprometida máx. (%)</label><input type="text" id="comp_t" inputmode="numeric"></div>
+      <input type="range" id="comp" min="20" max="35" step="1"></div>
+    <div class="campo"><div class="top"><label>Financia até (% do imóvel)</label><input type="text" id="cota_t" inputmode="numeric"></div>
+      <input type="range" id="cota" min="50" max="90" step="5"></div>
+  </details>
+</section>
+
+<section>
+  <div class="kpis">
+    <div class="k m"><div class="l">1ª parcela</div><div class="v" id="kParc">–</div><div class="s" id="kParcS"></div></div>
+    <div class="k"><div class="l">Valor financiado</div><div class="v" id="kFin">–</div><div class="s" id="kFinS"></div></div>
+    <div class="k"><div class="l">Renda comprometida</div><div class="v" id="kComp">–</div><div class="s" id="kCompS"></div></div>
+    <div class="k"><div class="l">Imóvel máximo pela renda</div><div class="v" id="kMax">–</div><div class="s" id="kMaxS"></div></div>
+    <div class="k"><div class="l">Renda mínima pra este imóvel</div><div class="v" id="kRmin">–</div><div class="s">com a regra de comprometimento</div></div>
+    <div class="k"><div class="l">Total de juros</div><div class="v" id="kJur">–</div><div class="s" id="kJurS"></div></div>
+  </div>
+  <div id="aviso"></div>
+  <h3>Parcela e saldo devedor ao longo do tempo</h3>
+  <svg id="graf" viewBox="0 0 640 230" width="100%" role="img" aria-label="Gráfico da parcela e do saldo devedor"></svg>
+  <div class="leg"><span><i style="background:#0f2a4a"></i>Saldo devedor</span><span><i style="background:#c9a24a"></i>Parcela (eixo da direita)</span></div>
+  <h3>Ano a ano <span style="text-transform:none;font-weight:400;color:#889">(em R$)</span></h3>
+  <div style="overflow-x:auto"><table id="tab"></table></div>
+  <div class="acoes"><button class="ouro" id="copiar">🔗 Copiar link desta simulação</button><button onclick="window.print()">🖨️ Imprimir / PDF</button></div>
+  <p class="nota">Simulação ilustrativa, sem valor de proposta. A parcela não inclui seguros obrigatórios (MIP e DFI), taxa de administração nem correção pela TR, que variam por banco e perfil. Prazo máximo de 35 anos (420 meses) e idade + prazo até 80 anos e 6 meses, regra usada pela Caixa. A aprovação depende da análise de crédito do banco. Fale com o Bruno pra uma simulação oficial.</p>
+</section>
+</div></div></main>
+<script>
+if (!location.hostname.endsWith('github.io')) document.querySelectorAll('a.aval').forEach(a => a.href = '/avaliacao/');
+const $ = id => document.getElementById(id);
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const curto = v => v >= 1e6 ? 'R$ ' + (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' mi' : 'R$ ' + Math.round(v/1e3).toLocaleString('pt-BR') + ' mil';
+const PADRAO = {renda:20000, idade:35, taxa:11.5, valor:600000, entrada:120000, prazo:35, comp:30, cota:80, sis:'SAC'};
+const S = Object.assign({}, PADRAO);
+// link compartilhado: ?renda=..&idade=..
+new URLSearchParams(location.search).forEach((v,k) => { if (k in S) S[k] = k === 'sis' ? (v.toUpperCase() === 'PRICE' ? 'PRICE' : 'SAC') : (parseFloat(v.replace(',','.')) || S[k]); });
+
+let nEf = 420;
+const NUM = ['renda','idade','taxa','valor','entrada','prazo','comp','cota'];
+const fmtCampo = k => k === 'taxa' ? S.taxa.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%'
+  : ['comp','cota'].includes(k) ? S[k] + '%' : k === 'prazo' ? fmtPrazo(nEf) : k === 'idade' ? S[k] + ' anos' : brl(S[k]);
+function fmtPrazo(m){ const a = Math.floor(m/12), r = m % 12, A = a === 1 ? '1 ano' : `${a} anos`;
+  return !a ? `${r} ${r === 1 ? 'mês' : 'meses'}` : r ? `${A} ${r}m` : A; }
+function lerTexto(k, t){
+  t = t.toLowerCase().replace(/r\$|%|anos?|\s/g,'');
+  let m = 1;
+  if (/mi$/.test(t)) { m = 1e6; t = t.replace(/mi$/,''); } else if (/(mil|k)$/.test(t)) { m = 1e3; t = t.replace(/(mil|k)$/,''); }
+  t = (m > 1 || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) ? t.replace(/\./g,'').replace(',','.') : t.replace(',','.');
+  const v = parseFloat(t) * m;
+  return isFinite(v) ? v : null;
+}
+NUM.forEach(k => {
+  const r = $(k), t = $(k + '_t');
+  r.addEventListener('input', () => {
+    let v = parseFloat(r.value);
+    // prazo anda de ano em ano; perto do teto da idade, gruda no teto exato (ex.: 21 anos e 7 meses)
+    if (k === 'prazo') { const mx = parseFloat(r.max); v = v >= mx - 0.5 ? mx : Math.round(v); }
+    S[k] = v; calc(); });
+  t.addEventListener('change', () => { const v = lerTexto(k, t.value); if (v != null) S[k] = v; calc(); t.value = fmtCampo(k); });
+  t.addEventListener('focus', () => t.select());
+});
+document.querySelectorAll('#sis button').forEach(b => b.onclick = () => { S.sis = b.dataset.v; calc(); });
+
+const mensal = a => Math.pow(1 + a/100, 1/12) - 1;
+function tabela(P, i, n, sis){
+  const lin = []; let s = P;
+  const pmt = sis === 'PRICE' ? (i ? P*i/(1 - Math.pow(1+i,-n)) : P/n) : 0;
+  for (let k = 1; k <= n; k++) {
+    const j = s*i, a = sis === 'PRICE' ? pmt - j : P/n;
+    s = Math.max(0, s - a); lin.push({k, parc: a + j, juros: j, amort: a, saldo: s});
+  }
+  return lin;
+}
+// quanto se financia com a parcela p (1a parcela no SAC)
+function finMax(p, i, n, sis){ return sis === 'PRICE' ? (i ? p*(1 - Math.pow(1+i,-n))/i : p*n) : p/(1/n + i); }
+
+function calc(){
+  S.entrada = Math.min(S.entrada, S.valor);
+  const prazoIdade = Math.max(0, Math.floor(80.5*12 - S.idade*12 - 11));      // conservador: idade + 11 meses
+  const nMax = Math.min(420, prazoIdade);
+  // trava da idade: o prazo nunca passa do maximo; se passar, volta pro maximo
+  // S.prazo guarda o que a pessoa QUER; se a idade baixar, o prazo desejado volta
+  const n = nEf = Math.max(1, Math.min(Math.round(S.prazo*12), nMax));
+  $('prazo').max = nMax/12; $('prazo').min = Math.min(1, nMax/12);
+  const i = mensal(S.taxa);
+  const parcMax = S.renda * S.comp/100;
+  const finCota = S.valor * S.cota/100;
+  const pedido = Math.max(0, S.valor - S.entrada);
+  const P = Math.min(pedido, finCota);
+  const falta = pedido - P;                                         // entrada que falta pela cota
+  const lin = tabela(P, i, n, S.sis);
+  const p1 = lin.length ? lin[0].parc : 0, pN = lin.length ? lin[lin.length-1].parc : 0;
+  const juros = lin.reduce((a,l) => a + l.juros, 0);
+  const fRenda = finMax(parcMax, i, n, S.sis);
+  // imovel maximo: financiamento limitado pela renda e pela cota, mais a entrada
+  const imovMax = Math.min(fRenda / (S.cota/100), fRenda + S.entrada);
+  const rMin = p1 / (S.comp/100);
+  const compPct = S.renda ? p1 / S.renda * 100 : 0;
+
+  NUM.forEach(k => { $(k).value = k === 'prazo' ? nEf/12 : S[k]; if (document.activeElement !== $(k + '_t')) $(k + '_t').value = fmtCampo(k); });
+  $('entrada').max = Math.max(S.valor, 100000);
+  document.querySelectorAll('#sis button').forEach(b => b.classList.toggle('on', b.dataset.v === S.sis));
+  $('prazoDica').textContent = nMax < 420 ? `Pela idade, o prazo máximo é ${Math.floor(nMax/12)} anos e ${nMax%12} meses (${nMax} parcelas).` : 'Prazo máximo: 35 anos (420 parcelas).';
+
+  $('kParc').textContent = brl(p1);
+  $('kParcS').textContent = S.sis === 'SAC' ? `cai até ${brl(pN)} na última` : 'fixa do início ao fim';
+  $('kFin').textContent = curto(P);
+  $('kFinS').textContent = `${n} parcelas · ${(P/S.valor*100||0).toFixed(0)}% do imóvel`;
+  $('kComp').textContent = compPct.toFixed(1).replace('.',',') + '%';
+  $('kCompS').textContent = `limite do banco: ${S.comp}% (${brl(parcMax)})`;
+  $('kMax').textContent = curto(imovMax);
+  $('kMaxS').textContent = `com ${curto(S.entrada)} de entrada`;
+  $('kRmin').textContent = brl(rMin);
+  $('kJur').textContent = curto(juros);
+  $('kJurS').textContent = `total pago: ${curto(juros + P)}`;
+
+  const av = [];
+  if (nMax < 420 && n === nMax) av.push(['av', `Prazo no máximo permitido pela idade: ${fmtPrazo(nMax)} (${nMax} parcelas).`]);
+  if (falta > 0) av.push(['av', `O banco financia até ${S.cota}% do imóvel. Falta ${brl(falta)} de entrada (precisa de ${brl(S.valor - finCota)}).`]);
+  if (p1 > parcMax) av.push(['no', `A 1ª parcela passa de ${S.comp}% da renda. Precisa de renda de ${brl(rMin)} ou mais entrada.`]);
+  else if (P > 0) av.push(['ok', `Cabe na renda: a 1ª parcela usa ${compPct.toFixed(1).replace('.',',')}% da renda (limite ${S.comp}%).`]);
+  $('aviso').innerHTML = av.map(([c,t]) => `<div class="alerta ${c}">${t}</div>`).join('');
+
+  grafico(lin, P);
+  // tabela anual
+  let h = '<tr><th>Ano</th><th>Parcela média</th><th>Juros no ano</th><th>Amortização</th><th>Saldo no fim</th></tr>';
+  const nb = v => Math.round(v).toLocaleString('pt-BR');
+  for (let a = 0; a*12 < lin.length; a++) {
+    const L = lin.slice(a*12, a*12 + 12);
+    const sj = L.reduce((x,l)=>x+l.juros,0), sa = L.reduce((x,l)=>x+l.amort,0);
+    if (a < 5 || a % 5 === 4 || (a+1)*12 >= lin.length)
+      h += `<tr><td>${a+1}º</td><td>${nb((sj+sa)/L.length)}</td><td>${nb(sj)}</td><td>${nb(sa)}</td><td>${nb(L[L.length-1].saldo)}</td></tr>`;
+  }
+  $('tab').innerHTML = h;
+  const q = new URLSearchParams(); Object.keys(PADRAO).forEach(k => q.set(k, S[k]));
+  history.replaceState(null, '', '?' + q);
+}
+
+function grafico(lin, P){
+  const W = 640, H = 230, L = 58, R = 58, T = 10, B = 26, w = W-L-R, h = H-T-B;
+  if (!lin.length) { $('graf').innerHTML = ''; return; }
+  const n = lin.length, pmax = Math.max(...lin.map(l=>l.parc)) * 1.1;
+  const x = k => L + w * k / n, ys = v => T + h - h * v / (P || 1), yp = v => T + h - h * v / pmax;
+  let s = '';
+  for (let g = 0; g <= 4; g++) {
+    const yy = T + h*g/4;
+    s += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e6e9ef"/>`;
+    s += `<text x="${L-6}" y="${yy+4}" text-anchor="end">${curto(P*(1-g/4)).replace('R$ ','')}</text>`;
+    s += `<text x="${W-R+6}" y="${yy+4}">${(pmax*(1-g/4)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} mil</text>`;
+  }
+  for (let a = 0; a <= n/12; a += (n > 240 ? 5 : 2)) s += `<text x="${x(a*12)}" y="${H-8}" text-anchor="middle">${a}a</text>`;
+  const pts = f => lin.filter((l,k)=>k%3===0 || k===n-1).map(l => `${x(l.k).toFixed(1)},${f(l).toFixed(1)}`).join(' ');
+  s += `<polygon points="${L},${ys(P)} ${pts(l=>ys(l.saldo))} ${x(n)},${T+h} ${L},${T+h}" fill="#0f2a4a" opacity=".12"/>`;
+  s += `<polyline points="${L},${ys(P)} ${pts(l=>ys(l.saldo))}" fill="none" stroke="#0f2a4a" stroke-width="2"/>`;
+  s += `<polyline points="${pts(l=>yp(l.parc))}" fill="none" stroke="#c9a24a" stroke-width="2.5"/>`;
+  $('graf').innerHTML = s;
+}
+
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copiar').textContent = '✅ Link copiado!'; }
+  catch { prompt('Copie o link:', location.href); }
+  setTimeout(() => $('copiar').textContent = '🔗 Copiar link desta simulação', 2000);
+};
+calc();
+</script>
+</body>
+</html>
