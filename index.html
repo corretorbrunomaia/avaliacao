@@ -64,8 +64,9 @@ button:disabled{opacity:.6;cursor:wait}
   <form id="f" autocomplete="off">
     <label class="c4">Rua / avenida *<input name="rua" required maxlength="120" placeholder="Ex.: Rua Grão Pará"></label>
     <label class="c2">Número do prédio *<input name="numero" required maxlength="10" inputmode="numeric" placeholder="898"></label>
-    <label class="c2">Apartamento<input name="apto" maxlength="20" placeholder="301"></label>
-    <label class="c4">Bairro<input name="bairro" maxlength="60" placeholder="Ajuda quando a rua tem nome repetido"></label>
+    <label class="c2">Tipo de imóvel<select name="tipo_imovel"><option value="apto">Apartamento</option><option value="casa">Casa</option></select></label>
+    <label class="c2 so-apto">Apartamento<input name="apto" maxlength="20" placeholder="301"></label>
+    <label class="c2">Bairro<input name="bairro" maxlength="60" placeholder="Ajuda em rua repetida"></label>
 
     <div class="sep">Sobre o imóvel <i>(opcional, mas melhora a avaliação)</i></div>
     <label class="c2">Área privativa (m²)<input name="area" inputmode="decimal" maxlength="10" placeholder="110"></label>
@@ -75,7 +76,7 @@ button:disabled{opacity:.6;cursor:wait}
       <label><input type="checkbox" name="elevador"> Elevador</label>
       <label><input type="checkbox" name="portaria"> Portaria</label>
       <label><input type="checkbox" name="lazer"> Lazer</label></div>
-    <div class="chk"><span class="t">O apartamento é:</span>
+    <div class="chk so-apto"><span class="t">O apartamento é:</span>
       <label><input type="checkbox" name="garden"> Garden / área privativa</label>
       <label><input type="checkbox" name="cobertura"> Cobertura</label></div>
     <label class="c2">Área descoberta (m²)<input name="area_descoberta" inputmode="decimal" maxlength="10" placeholder="31"></label>
@@ -84,7 +85,9 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="original">Original conservado</option><option value="reformar">Precisa de reforma</option></select></label>
     <label class="c2">Condomínio (R$/mês)<input name="condominio" inputmode="decimal" maxlength="12" placeholder="650"></label>
     <label class="c2">IPTU (R$/ano)<input name="iptu" inputmode="decimal" maxlength="12" placeholder="2.400"></label>
-    <label class="c6">Observações<textarea name="obs" maxlength="600" placeholder="Algo que pese no valor: vista, posição, vaga presa, área externa..."></textarea></label>
+    <div class="sep">Para o corretor <i>(opcional: aparece no relatório comparada com o estudo)</i></div>
+    <label class="c2">Sua avaliação (R$)<input name="avaliacao_corretor" inputmode="decimal" maxlength="20" placeholder="850.000"></label>
+    <label class="c4">Observações<textarea name="obs" maxlength="600" placeholder="Algo que pese no valor: vista, posição, vaga presa, área externa..."></textarea></label>
     <div class="acoes"><button id="go" type="submit">Gerar avaliação</button><span id="status"></span></div>
   </form>
   <p class="nota" style="margin-top:14px">A avaliação usa só o endereço e as características do imóvel. Não pedimos nem guardamos dados de quem solicita.</p>
@@ -97,11 +100,15 @@ button:disabled{opacity:.6;cursor:wait}
 const API = location.hostname.endsWith("github.io") ? "https://167-233-150-213.sslip.io/avaliacao/api" : "/avaliacao/api";
 const f = document.getElementById('f'), st = document.getElementById('status'), go = document.getElementById('go');
 let itensTocados = false;
+const tipo = f.elements['tipo_imovel'];
+tipo.addEventListener('change', () => document.querySelectorAll('.so-apto').forEach(el => el.style.display = tipo.value === 'casa' ? 'none' : ''));
 ['elevador','portaria','lazer'].map(n => f.elements[n]).forEach(c => c.addEventListener('change', () => itensTocados = true));
 f.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f));
   ['elevador','portaria','lazer','garden','cobertura'].forEach(k => d[k] = !!d[k]);
+  d.casa = d.tipo_imovel === 'casa'; delete d.tipo_imovel;
+  if (d.casa) { d.apto = ''; d.garden = d.cobertura = false; }
   // checkbox em branco so conta como "nao tem" se a pessoa mexeu nos itens ou preencheu o resto
   d.informou_itens = itensTocados || !!(d.area || d.quartos || d.estado);
   go.disabled = true; st.textContent = 'Buscando escrituras e anúncios… (até 30 s)';
