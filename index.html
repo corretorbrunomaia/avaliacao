@@ -8,8 +8,16 @@
 <style>
 @page{size:A4;margin:14mm}
 *{box-sizing:border-box}
-body{font:10.5pt/1.45 'Helvetica Neue',Arial,sans-serif;color:#1d2230;background:#e9ecf2;margin:0}
-.folha{max-width:210mm;margin:18px auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+body{font:10.5pt/1.45 'Helvetica Neue',Arial,sans-serif;color:#1d2230;background:#eef1f6;margin:0}
+/* mesma moldura do simulador: faixa azul + abas + cartao branco */
+header.cab{background:#0f2a4a;color:#fff;padding:18px 16px 16px}
+header.cab .in{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header.cab h1{margin:0;font-size:22px;color:#fff}
+header.cab .sub{opacity:.8;font-size:13px;margin-top:2px;color:#fff}
+header.cab .marca{font-size:12px;opacity:.85;text-align:right}
+header.cab .marca b{color:#c9a24a;font-size:14px;display:block}
+.folha{max-width:1040px;margin:0 auto 30px;background:#fff;padding:22px 26px;border-radius:0 10px 10px 10px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+@media(max-width:1064px){.folha{margin:0 12px 30px}}
 h1{font-size:20pt;margin:0;color:#0f2a4a}
 h2{font-size:12.5pt;color:#0f2a4a;border-bottom:2px solid #c9a24a;padding-bottom:3px;margin:18px 0 6px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #0f2a4a;padding-bottom:10px}
@@ -53,20 +61,23 @@ button.ouro{background:#c9a24a;color:#0f2a4a}
 button:disabled{opacity:.6;cursor:wait}
 #status{font-size:9.5pt;color:#556}
 .barra{display:none;gap:10px;justify-content:flex-end;margin-bottom:8px}
-.abas{max-width:210mm;margin:14px auto -18px;display:flex;gap:6px;padding:0;flex-wrap:wrap}
-.abas a{padding:9px 14px;border-radius:8px 8px 0 0;background:#dfe4ee;color:#0f2a4a;text-decoration:none;font-weight:700;font-size:10pt}
+.abas{max-width:1040px;margin:14px auto 0;display:flex;gap:6px;padding:0 12px;flex-wrap:wrap}
+.abas a{padding:9px 14px;border-radius:8px 8px 0 0;background:#dfe4ee;color:#0f2a4a;text-decoration:none;font-weight:700;font-size:14px}
 .abas a.on{background:#fff}
-@media print{.abas{display:none!important}body{background:#fff}.folha{box-shadow:none;margin:0;padding:0;max-width:none}#pedido,.barra{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}[contenteditable]:empty:before{content:""}.k.aj{border-style:solid}.k.aj:has(.v:empty){display:none}}
+@media(max-width:560px){header.cab .marca{text-align:left}.abas a{padding:8px 10px;font-size:12.5px}}
+@media print{.abas,header.cab{display:none!important}body{background:#fff}.folha{box-shadow:none;margin:0;padding:0;max-width:none}#pedido,.barra{display:none!important}h2{break-after:avoid}tr{break-inside:avoid}[contenteditable]:empty:before{content:""}.k.aj{border-style:solid}.k.aj:has(.v:empty){display:none}}
 @media (max-width:640px){.folha{padding:14px;margin:0}.box{flex-direction:column}.top{flex-direction:column;align-items:flex-start}.brand{text-align:left}
   form{grid-template-columns:repeat(2,1fr)} label.c2,label.c3,label.c4,label.c6,.chk,.sep,.acoes{grid-column:span 2} table{font-size:8.3pt}}
 </style>
 </head>
 <body>
+<header class="cab"><div class="in">
+  <div><h1>Avaliação de Mercado</h1><div class="sub">Imóveis em Belo Horizonte · escrituras da Prefeitura (ITBI) + anúncios ativos</div></div>
+  <div class="marca"><b>Bruno Maia</b>Negócios Imobiliários · Belo Horizonte</div>
+</div></header>
 <nav class="abas"><a href="#" class="on">Avaliação de imóvel</a><a href="simulador/" data-vps="/simulador/">Simulador de financiamento</a><a href="simulador/consorcio.html" data-vps="/simulador/consorcio.html">Financiamento x Consórcio</a></nav>
 <div class="folha">
 <section id="pedido">
-  <div class="top"><div><h1>Avaliação de Mercado</h1>
-  <div class="sub">Apartamentos em Belo Horizonte · escrituras da Prefeitura (ITBI) + anúncios ativos</div></div></div>
   <form id="f" autocomplete="off">
     <label class="c4">Rua / avenida *<input name="rua" required maxlength="120" placeholder="Ex.: Rua Grão Pará"></label>
     <label class="c2">Número do prédio *<input name="numero" required maxlength="10" inputmode="numeric" placeholder="898"></label>
